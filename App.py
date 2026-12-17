@@ -6,12 +6,15 @@ import mysql.connector
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret")
 
-def get_db():
+
+    def get_db():
     return mysql.connector.connect(
         host=os.environ["DB_HOST"],
         user=os.environ["DB_USER"],
         password=os.environ["DB_PASSWORD"],
-        database=os.environ["DB_NAME"]
+        database=os.environ["DB_NAME"],
+        ssl_ca="isrgrootx1.pem",
+        ssl_verify_cert=True
     )
 
 @app.route("/")
